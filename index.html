@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI振り返り日記</title>
+</head>
+
+<body>
+
+<h1>週次振り返り</h1>
+
+<textarea id="diary" rows="10" cols="60"
+placeholder="今週の振り返りを書いてください"></textarea>
+
+<br><br>
+
+<button onclick="submitDiary()">送信</button>
+
+<script>
+
+async function submitDiary(){
+
+const text = document.getElementById("diary").value;
+
+await fetch("API_GATEWAY_URL",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+text:text
+})
+})
+
+alert("保存しました")
+
+}
+
+</script>
+
+</body>
+</html>
